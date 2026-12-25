@@ -19,15 +19,6 @@ jobs:
           flutter create . --platforms=android
           sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/g' android/app/build.gradle.kts
           sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 36/g' android/app/build.gradle.kts
-          cat << 'EOF' >> android/build.gradle.kts
-          subprojects {
-              plugins.withId("com.android.library") {
-                  extensions.configure<com.android.build.gradle.LibraryExtension> {
-                      compileSdk = 36
-                  }
-              }
-          }
-          EOF
           sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO"\/>\n    <application/' android/app/src/main/AndroidManifest.xml
           sed -i 's/android:label="[^"]*"/android:label="JARVIS"/' android/app/src/main/AndroidManifest.xml
           python3 -c "
@@ -40,6 +31,7 @@ jobs:
           s = s.replace(\"properties.add(IntProperty('activityCount', _activityCount));\", '')
           open(p, 'w').write(s)
           "
+          flutter pub add file_picker:^10.1.2
           flutter pub get
           flutter build apk --release
       - uses: actions/upload-artifact@v4
