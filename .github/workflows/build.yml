@@ -17,6 +17,11 @@ jobs:
           cd app
           rm -rf android
           flutter create . --platforms=android
+          sed -i "s|package:speech_to_text/speech_to_text.dart';|package:speech_to_text/speech_to_text.dart';\nimport 'package:speech_to_text/speech_recognition_result.dart';|" lib/main.dart
+          sed -i "s|stt.SpeechRecognitionResult|SpeechRecognitionResult|g" lib/main.dart
+          sed -i "s|setErrorHandler((String message)|setErrorHandler((dynamic message)|g" lib/main.dart
+          sed -i "s|unawaited(_startListening());||g" lib/main.dart
+          sed -i "s|properties.add(IntProperty('activityCount', _activityCount));||g" lib/main.dart
           flutter pub get
           flutter build apk --release
       - uses: actions/upload-artifact@v4
